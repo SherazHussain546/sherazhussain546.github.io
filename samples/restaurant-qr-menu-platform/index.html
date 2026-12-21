@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan &amp; Supper — QR Photo Menus for Restaurants (Demo)</title>
+<meta name="description" content="QR code photo menus with dish reviews, table ordering, call-the-waiter and optional loyalty. Restaurant owners pay monthly; customers are always free.">
+<style>
+  :root{--green:#14342a;--tomato:#d94f26;--mustard:#e9b44c;--bg:#f6f7f2;--ink:#1c2420;--dim:#5b6a60;--line:#d8e0d4}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  h1,h2{font-family:Georgia,serif} .wrap{max-width:1024px;margin:0 auto;padding:0 16px 64px}
+  header{display:flex;align-items:center;gap:10px;padding:14px 0}
+  .logo{background:var(--green);color:#fff;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
+  .hero{display:grid;gap:24px;padding:28px 0} @media(min-width:760px){.hero{grid-template-columns:1fr 1fr;align-items:center}}
+  .hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:10px 0}
+  .pill{display:inline-block;background:#e9efe6;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .btn{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none}
+  .btn-tomato{background:var(--tomato);color:#fff}.btn-green{background:var(--green);color:#fff}
+  .grid{display:grid;gap:16px} @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}} @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{height:176px;width:100%;object-fit:cover}.card .body{padding:16px;display:flex;flex-direction:column;flex:1}
+  .price{font-weight:800}.row{display:flex;justify-content:space-between;gap:8px;align-items:start}
+  .dim{color:var(--dim)} .allergy{color:var(--tomato);font-size:12px;font-weight:700}
+  .stars{color:var(--mustard);letter-spacing:2px}
+  .sample{background:var(--mustard);color:#4a3200;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;text-transform:uppercase}
+  .plans{display:grid;gap:16px} @media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+  .plan.hot{border-color:var(--tomato);box-shadow:0 0 0 1px var(--tomato)}
+  .big{font-size:36px;font-weight:800}
+  .loyalty{background:var(--green);color:#fff;border-radius:24px;padding:22px}
+  #cartbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;display:none}
+  #cartbar button{width:100%;max-width:1024px;margin:0 auto;display:flex;justify-content:space-between;background:var(--tomato);color:#fff;border:0;border-radius:999px;padding:16px 24px;font-weight:800;font-size:16px;cursor:pointer}
+  #toast{position:fixed;left:16px;right:16px;bottom:84px;background:var(--green);color:#fff;border-radius:16px;padding:14px 18px;display:none;max-width:640px;margin:0 auto}
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="logo">QR</span><strong style="font-family:Georgia,serif;font-size:19px">Scan &amp; Supper</strong>
+    <span style="margin-left:auto" class="dim">Portfolio demo</span></header>
+
+  <section class="hero">
+    <div>
+      <span class="pill">Made for restaurants in Dublin &amp; across Ireland</span>
+      <h1>See the dish before you order it.</h1>
+      <p class="dim" style="font-size:18px">A QR code on every table opens a photo menu with real dish pictures,
+      honest reviews, allergens and prices. Diners order from their phone — or tap one button to call the waiter.</p>
+      <p><a class="btn btn-tomato" href="#menu">Try the sample menu</a>
+         <a class="btn btn-green" href="#plans">Plans for owners</a></p>
+      <p class="dim">Owners pay monthly. <strong style="color:var(--ink)">Customers are always free.</strong></p>
+    </div>
+    <img src="assets/burger.jpg" alt="Smash burgers with chunky fries on a tray">
+  </section>
+
+  <h2 id="menu">The Liffey Kitchen <span class="sample">Sample restaurant</span></h2>
+  <p class="dim">Phibsborough, Dublin 7 · Table 4 ·
+    <button class="btn btn-tomato" style="padding:8px 16px;font-size:14px" onclick="toast('A waiter is on the way to Table 4. Sit tight.')">Call the waiter</button></p>
+
+  <div class="loyalty">
+    <h2 style="margin:0 0 6px">Loyalty club (optional for restaurants)</h2>
+    <p style="margin:0">Collect 6 stamps and get a free flat white on us. Restaurants can switch stamps, points and
+    repeat-customer offers on or off from their dashboard. Free for diners, always.</p>
+  </div>
+
+  <div class="grid" id="dishes" style="margin-top:20px"></div>
+
+  <h2 id="plans" style="margin-top:48px">Simple monthly plans — owners only</h2>
+  <p class="dim">The restaurant pays one flat monthly fee. Diners never pay to scan, browse, order, review or call the waiter.</p>
+  <div class="plans">
+    <div class="plan"><h2>Starter</h2><p><span class="big">€29</span> /month</p>
+      <p class="dim">QR codes for up to 15 tables, photo menu with allergens, dish reviews, call-the-waiter.</p></div>
+    <div class="plan hot"><h2>Growth</h2><p><span class="big">€59</span> /month</p>
+      <p class="dim">Everything in Starter, plus order-from-the-table, live owner dashboard, unlimited tables and optional loyalty.</p></div>
+    <div class="plan"><h2>Pro</h2><p><span class="big">€99</span> /month</p>
+      <p class="dim">Everything in Growth, plus loyalty points &amp; offers, member list and priority support.</p></div>
+  </div>
+
+  <footer>
+    <p><strong style="color:var(--ink)">Scan &amp; Supper — QR photo menus for Irish restaurants.</strong></p>
+    <p>Static portfolio demo. The full app adds restaurant signup with owner PIN, menu builder with photo upload,
+    per-table QR generation, live orders/waiter-call dashboard, dish reviews and loyalty management.</p>
+  </footer>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="cartbar"><button onclick="checkout()"><span id="cartlabel"></span><span>Send order to kitchen</span></button></div>
+
+<script>
+const DISHES=[
+ ["Full Irish Breakfast","irish.jpg",14.50,"Two eggs, rashers, sausages, pudding, beans, mushrooms and sourdough.","Egg, gluten, milk",5,1],
+ ["Smashed Avocado & Poached Egg","avocado.jpg",11.50,"Sourdough, smashed avocado, chilli crunch, seeds and a soft poached egg.","Egg, gluten, sesame",0,0],
+ ["Buttermilk Pancakes & Berries","pancakes.jpg",10.50,"Fluffy stack, warm berries, maple syrup and mascarpone.","Gluten, egg, milk",5,1],
+ ["Roast Tomato Soup","soup.jpg",7.50,"Slow-roasted tomatoes, basil oil and toasted sourdough for dipping.","Gluten",0,0],
+ ["Chicken Caesar Salad","salad.jpg",12.50,"Charred chicken, baby gem, parmesan, sourdough crumb, house Caesar dressing.","Egg, milk, gluten, fish",0,0],
+ ["The Liffey Smash Burger","burger.jpg",16.50,"Two smashed beef patties, American cheese, pickles, burger sauce and skin-on fries.","Gluten, egg, milk, mustard",5,2],
+ ["Creamy Wild Mushroom Pasta","pasta.jpg",15.50,"Hand-cut pasta in a creamy mushroom and parmesan sauce with truffle oil.","Gluten, egg, milk",5,1],
+ ["Beer-Battered Fish & Chips","fish.jpg",17.50,"Crisp battered cod, chunky chips, mushy peas and tartare sauce.","Fish, gluten, egg",4,1],
+ ["Flat White","coffee.jpg",3.80,"Double shot, silky steamed milk. Oat, almond or regular.","Milk",0,0]
+];
+let cart={};
+const eur=n=>"€"+n.toFixed(2);
+document.getElementById("dishes").innerHTML=DISHES.map((d,i)=>`
+ <article class="card"><img src="assets/${d[1]}" alt="${d[0]}"><div class="body">
+  <div class="row"><strong style="font-family:Georgia,serif;font-size:18px">${d[0]}</strong><span class="price">${eur(d[2])}</span></div>
+  <p class="dim" style="margin:6px 0">${d[5]?`<span class="stars">${"★".repeat(d[5])}${"☆".repeat(5-d[5])}</span> ${d[6]} sample review${d[6]>1?"s":""}`:"No reviews yet"}</p>
+  <p class="dim" style="flex:1;margin:0">${d[3]}</p>
+  <p class="allergy">Allergens: ${d[4]}</p>
+  <button class="btn btn-green" style="width:100%" onclick="add(${i})">Add to order</button>
+ </div></article>`).join("");
+function add(i){cart[i]=(cart[i]||0)+1;render()}
+function render(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const total=Object.entries(cart).reduce((s,[i,q])=>s+q*DISHES[i][2],0);
+  document.getElementById("cartbar").style.display=n?"block":"none";
+  document.getElementById("cartlabel").textContent=n+" item"+(n>1?"s":"")+" · Table 4 · "+eur(total);
+}
+function checkout(){cart={};render();toast("Order sent to the kitchen for Table 4. Pay your waiter or at the counter — scanning and ordering are free.")}
+let t;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(t);t=setTimeout(()=>el.style.display="none",4500)}
+</script>
+</body>
+</html>
