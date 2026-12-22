@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sheraz Hussain — Daily FinTech Blog</title>
+    <link>https://sherazhussain546.github.io/blog/</link>
+    <description>Daily notes by Sheraz Hussain (SherazHussain546) on freelance FinTech, payments, AI automation and building software in Dublin, Ireland.</description>
+    <language>en-ie</language>
+    <atom:link href="https://sherazhussain546.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>A QR code on the table is a payments problem, not a menu problem</title>
+      <link>https://sherazhussain546.github.io/blog/2026-12-22-a-qr-code-on-the-table-is-a-payments-problem.html</link>
+      <guid isPermaLink="true">https://sherazhussain546.github.io/blog/2026-12-22-a-qr-code-on-the-table-is-a-payments-problem.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Most QR menus are just a PDF with extra steps. The interesting part is what happens after someone decides what they want.</description>
+    </item>
+    <item>
+      <title>Why I&#x27;m going to write here every day</title>
+      <link>https://sherazhussain546.github.io/blog/2026-12-21-why-im-writing-here-every-day.html</link>
+      <guid isPermaLink="true">https://sherazhussain546.github.io/blog/2026-12-21-why-im-writing-here-every-day.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <description>I learn things, then I forget why I did them. So: one post a day, starting now.</description>
+    </item>
+    <item>
+      <title>If an AI won&#x27;t explain its signal, I don&#x27;t trust it</title>
+      <link>https://sherazhussain546.github.io/blog/2026-12-21-if-an-ai-wont-explain-its-signal.html</link>
+      <guid isPermaLink="true">https://sherazhussain546.github.io/blog/2026-12-21-if-an-ai-wont-explain-its-signal.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Buy. Sell. Hold. Fine, but why? Building Market Genius taught me the explanation is the product.</description>
+    </item>
+    <item>
+      <title>Why I tested tokenised payments on a campus first</title>
+      <link>https://sherazhussain546.github.io/blog/2026-12-21-testing-tokenised-payments-on-a-campus.html</link>
+      <guid isPermaLink="true">https://sherazhussain546.github.io/blog/2026-12-21-testing-tokenised-payments-on-a-campus.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A college is a closed economy with thousands of tiny payments. That makes it a good place to break things safely.</description>
+    </item>
+  </channel>
+</rss>
