@@ -4,7 +4,7 @@ Enquiry inbox demo that drafts instant, human replies, scores leads, and schedul
 
 **Demo:** open `index.html` or enable GitHub Pages for this repo.
 **Portfolio:** https://sherazhussain546.github.io/
-**Author:** Sheraz Hussain ([@SherazHussain546](https://github.com/SherazHussain546)), MSc FinTech candidate at National College of Ireland, Dublin.
+**Author:** Sheraz Hussain, SYNC TECH Solutions, Dublin.
 
 ## What this proves
 - Responsive, mobile-first layout with no horizontal scroll
