@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>What Blooming Flower taught me about tiny payments — Sheraz Hussain</title>
+<meta name="description" content="Sheraz Hussain (SherazHussain546), freelance FinTech developer in Dublin, on Blooming Flower, a Web3 loyalty and payment app for a florist, and why small transactions are the hardest ones to get right.">
+<meta name="author" content="Sheraz Hussain">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sherazhussain546.github.io/blog/2026-12-26-what-blooming-flower-taught-me-about-tiny-payments.html">
+<link rel="alternate" type="application/rss+xml" title="Sheraz Hussain — Daily FinTech Blog" href="https://sherazhussain546.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sheraz Hussain — Freelance FinTech &amp; Software Developer, Dublin">
+<meta property="og:title" content="What Blooming Flower taught me about tiny payments — Sheraz Hussain">
+<meta property="og:description" content="Sheraz Hussain (SherazHussain546), freelance FinTech developer in Dublin, on Blooming Flower, a Web3 loyalty and payment app for a florist, and why small transactions are the hardest ones to get right.">
+<meta property="og:url" content="https://sherazhussain546.github.io/blog/2026-12-26-what-blooming-flower-taught-me-about-tiny-payments.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Blooming Flower taught me about tiny payments", "description": "Sheraz Hussain (SherazHussain546), freelance FinTech developer in Dublin, on Blooming Flower, a Web3 loyalty and payment app for a florist, and why small transactions are the hardest ones to get right.", "datePublished": "2026-12-26", "inLanguage": "en-IE", "url": "https://sherazhussain546.github.io/blog/2026-12-26-what-blooming-flower-taught-me-about-tiny-payments.html", "author": {"@type": "Person", "name": "Sheraz Hussain", "alternateName": "SherazHussain546", "url": "https://sherazhussain546.github.io/"}, "publisher": {"@type": "Organization", "name": "SYNC TECH Solutions"}}</script>
+<style>
+:root{--bg:#f4f6f4;--surface:#fff;--ink:#0c1712;--muted:#4d5d54;--line:#d8e0d9;--pine:#06231c;--lime:#c8f169;--accent:#0b6b4f;--chip:#e7efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#07110d;--surface:#0c1c15;--ink:#eef5ee;--muted:#a9bcb0;--line:#1e352a;--accent:#8fe3bb;--chip:#12281d}}
+html[data-theme="dark"]{color-scheme:dark;--bg:#07110d;--surface:#0c1c15;--ink:#eef5ee;--muted:#a9bcb0;--line:#1e352a;--accent:#8fe3bb;--chip:#12281d}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6f4;--surface:#fff;--ink:#0c1712;--muted:#4d5d54;--line:#d8e0d9;--accent:#0b6b4f;--chip:#e7efe8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.65}
+header.site{background:var(--pine);color:#eef5ee;padding:1rem clamp(1rem,5vw,3rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header.site a{color:#eef5ee;text-decoration:none;font-weight:700}header.site nav a{font-weight:500;margin-left:1.2rem}
+header.site button{background:transparent;border:1px solid #35594a;color:#eef5ee;border-radius:999px;padding:.35rem .8rem;cursor:pointer;margin-left:1.2rem}
+main{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:.4rem 0 1.2rem}
+h2{font-size:1.35rem;margin:2rem 0 .6rem}p{margin:0 0 1.1rem;font-size:1.06rem}
+a{color:var(--accent)}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin:0 0 1.1rem}
+.card h2{margin:.3rem 0 .5rem;font-size:1.3rem}.card p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,5vw,3rem);color:var(--muted);font-size:.95rem}
+.cta{background:var(--chip);border-radius:20px;padding:1.4rem;margin-top:2.5rem}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="https://sherazhussain546.github.io/">Sheraz Hussain</a>
+  <nav><a href="https://sherazhussain546.github.io/">Home</a><a href="https://sherazhussain546.github.io/blog/">Blog</a><a href="https://sherazhussain546.github.io/#contact">Hire me</a><button id="themeToggle" type="button" aria-label="Switch colour theme">Theme</button></nav>
+</header>
+<main>
+<p class="meta">26 Dec 2026 · Post 06 · Sheraz Hussain</p>
+<h1>What Blooming Flower taught me about tiny payments</h1>
+<p>St Stephen's Day, and as promised yesterday, back to payments. Blooming Flower is a Web3 loyalty and payment app I built around a florist: customers earn and spend loyalty value, and payments sit alongside that instead of in a separate, forgotten system. On paper it sounds like a small project. Flowers, points, a till. In practice it taught me more about money movement than much bigger-looking builds, because almost every amount in it is tiny.</p>
+<p>That is the thing nobody warns you about. A large payment gets everyone's attention. There are checks, confirmations, a moment of care before anyone taps confirm. A tiny payment gets waved through, and that is exactly where sloppy design hides. If a loyalty balance is wrong by a small amount, the customer may not notice today. They notice three visits later, when the reward they were counting on is not there, and by then it does not feel like a rounding error. It feels like being quietly short-changed.</p>
+<h2>Fees do not care how small the payment is</h2>
+<p>The first hard lesson was arithmetic. Fixed costs are brutal at small scale. A fee that is invisible on a big transaction can eat a serious share of a small one, and on a loyalty redemption it can make the whole idea pointless. So the design question stops being "can we process this payment?" and becomes "should this value move on its own at all, or should it be bundled, batched, or kept as a balance until it is worth moving?"</p>
+<p>I see the same shape in work for small businesses here in Ireland. A cafe, a barber, a small shop taking lots of low-value payments does not need a lecture on payment rails. They need someone to sit with the numbers and ask where the margin is leaking: card fees, no-shows, refunds, the time spent reconciling at the end of the day. FinTech, at that scale, is mostly honest arithmetic plus software that does not make it worse.</p>
+<h2>Loyalty points are money, so treat them like money</h2>
+<p>The second lesson: a point is a promise. The moment a business issues loyalty value, it owes the customer something, and the software has to remember that debt accurately. Who earned what, when, whether it expires, what happens on a refund, what happens if the same reward gets redeemed twice. None of that is glamorous. All of it is the product.</p>
+<p>Building Blooming Flower with blockchain tools made some of that easier to reason about, because the record of who holds what is explicit and hard to quietly rewrite. But I will be honest about the other side too: putting something on-chain does not magically make it trustworthy. If the rules around earning and redeeming are confusing, you have just made confusion permanent. The technology earns its place only when the rules are clear enough that a customer at a counter, in a hurry, still understands what they have and what it is worth.</p>
+<h2>Small shops need boring reliability</h2>
+<p>The third lesson was about who the software is really for. A florist on a busy Saturday does not care about token standards. They care that the queue keeps moving, that the balance on screen matches what the customer expects, and that if something fails, it fails in a way they can explain and fix. Every extra step at the counter costs goodwill, and goodwill is the whole reason a loyalty scheme exists.</p>
+<p>That is the thread through most of what I build through SYNC TECH Solutions: QR ordering for restaurants, booking and payment flows for local businesses, AI automation for the admin nobody wants. The clever part is rarely the point. The point is a small transaction, repeated hundreds of times, that never becomes a problem anyone has to think about.</p>
+<p>I am Sheraz Hussain, SherazHussain546 on GitHub, and I do freelance FinTech and software work in Dublin and across Ireland. If your business lives on lots of small payments — loyalty, deposits, bookings, repeat orders — and the fees or the admin are quietly eating the margin, email me at <a href="mailto:sherazhussainofficial1@gmail.com">sherazhussainofficial1@gmail.com</a>. Tell me what a typical transaction looks like and I will tell you honestly where I think it leaks.</p>
+<p>Tomorrow I want to write about aptlydressed, and what happens when software has to have taste.</p>
+<div class="cta"><p style="margin:0">I take on freelance FinTech and software projects in Dublin and across Ireland through SYNC TECH Solutions. <a href="mailto:sherazhussainofficial1@gmail.com">Email me</a> about what you are building, or read <a href="https://sherazhussain546.github.io/blog/">more posts</a>.</p></div>
+</main>
+
+<footer>Sheraz Hussain (SherazHussain546) · Freelance FinTech &amp; software developer, Dublin, Ireland · SYNC TECH Solutions · <a href="https://sherazhussain546.github.io/feed.xml">RSS</a></footer>
+<script>document.getElementById('themeToggle').addEventListener('click',function(){var r=document.documentElement;var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dark?'light':'dark');});</script>
+</body>
+</html>
